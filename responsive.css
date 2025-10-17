@@ -1,0 +1,845 @@
+/* Responsive Design for YouTube Clone */
+
+/* Mobile First Approach - Base styles for mobile devices */
+
+/* Small Mobile Devices (320px - 480px) */
+@media (max-width: 480px) {
+  /* Navigation Bar */
+  .navbar {
+    padding: 0 8px;
+    height: 50px;
+  }
+  
+  .logo img {
+    width: 80px;
+  }
+  
+  .searchbar {
+    max-width: 200px;
+    margin: 0 8px;
+  }
+  
+  .search input {
+    font-size: 14px;
+    padding: 6px;
+  }
+  
+  .search button {
+    padding: 6px 8px;
+  }
+  
+  .navigation-icons {
+    gap: 8px;
+  }
+  
+  .material-icons {
+    font-size: 18px;
+  }
+  
+  /* Main Layout */
+  .mainbody {
+    height: calc(100vh - 50px);
+    flex-direction: column;
+    position: relative;
+  }
+  
+  .sidebar {
+    width: 280px; /* Fixed width like real YouTube */
+    height: 100vh;
+    border-right: none;
+    border-bottom: none;
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    left: -280px; /* Hidden off-screen by default */
+    z-index: 1000;
+    background: white;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    transition: left 0.3s ease-in-out;
+  }
+  
+  .sidebar.active {
+    left: 0; /* Slide in when active */
+  }
+  
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+  
+  .sidebar-section {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  
+  .sidebar-section:last-child {
+    border-bottom: none;
+  }
+  
+  .subscriptions-section,
+  .explore-section,
+  .youtube-more-section,
+  .settings-section {
+    display: block; /* Show all sections on mobile like real YouTube */
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  
+  .subscriptions-section:last-child,
+  .explore-section:last-child,
+  .youtube-more-section:last-child,
+  .settings-section:last-child {
+    border-bottom: none;
+  }
+  
+  .main-content {
+    order: 1;
+    margin-top: 0; /* Remove problematic margin */
+    width: 100%;
+  }
+  
+  /* Mobile sidebar specific styling */
+  .sidebar .category {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    font-size: 14px;
+    color: #0f0f0f;
+    text-decoration: none;
+    border-radius: 0;
+    height: auto;
+    white-space: normal;
+    flex-shrink: 0;
+  }
+  
+  .sidebar .category:hover {
+    background-color: #f2f2f2;
+  }
+  
+  .sidebar .category.active {
+    background-color: #f2f2f2;
+    font-weight: 500;
+  }
+  
+  .sidebar .category .material-icons {
+    margin-right: 24px;
+    font-size: 24px;
+    color: #606060;
+  }
+  
+  .sidebar .category.active .material-icons {
+    color: #ff0000;
+  }
+  
+  .sidebar h3 {
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #606060;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+  
+  .sidebar .subscription,
+  .sidebar .explore-item,
+  .sidebar .youtube-item,
+  .sidebar .settings-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 24px;
+    font-size: 14px;
+    color: #0f0f0f;
+    text-decoration: none;
+  }
+  
+  .sidebar .subscription:hover,
+  .sidebar .explore-item:hover,
+  .sidebar .youtube-item:hover,
+  .sidebar .settings-item:hover {
+    background-color: #f2f2f2;
+  }
+  
+  .sidebar .subscription .material-icons,
+  .sidebar .explore-item .material-icons,
+  .sidebar .youtube-item .material-icons,
+  .sidebar .settings-item .material-icons {
+    margin-right: 24px;
+    font-size: 24px;
+    color: #606060;
+  }
+  
+  /* Category Filters */
+  .category-section {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px 12px;
+    gap: 0;
+  }
+  
+  .category {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    white-space: nowrap;
+    height: 36px;
+    font-size: 13px;
+  }
+  
+  .category .material-icons {
+    font-size: 18px;
+  }
+  
+  /* Video Grid */
+  .video-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    padding: 0 12px;
+  }
+  
+  .video {
+    margin-bottom: 16px;
+  }
+  
+  .thumbnail {
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  
+  .video-info {
+    gap: 8px;
+  }
+  
+  .channel-avatar img {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .video-title {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  
+  .channel-name,
+  .video-stats {
+    font-size: 12px;
+  }
+  
+  /* Ad Banner */
+  .ad-banner {
+    padding: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .ad-content img {
+    height: 60px;
+  }
+  
+  .skip-ad {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  
+  /* Video Ad Overlay */
+  .video-ad-overlay {
+    padding: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .video-ad {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .ad-thumbnail {
+    width: 100%;
+    height: 120px;
+  }
+  
+  .ad-info h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  
+  .ad-info p {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  
+  .skip-ad-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  /* Recommendations Section */
+  .recommendations-section {
+    padding: 16px 12px;
+  }
+  
+  .recommendations-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .recommendations-header h2 {
+    font-size: 20px;
+  }
+  
+  .recommendation-actions {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+  
+  .refresh-recommendations,
+  .customize-recommendations {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  
+  .recommendation-categories {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .category-tab {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  
+  .recommendation-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .recommendation-item {
+    padding: 12px;
+  }
+  
+  .recommendation-item h3 {
+    font-size: 14px;
+  }
+  
+  .recommendation-item p {
+    font-size: 12px;
+  }
+  
+  /* Notification Container */
+  .notification-container {
+    top: 60px;
+    right: 12px;
+  }
+  
+  .notification {
+    min-width: 280px;
+    padding: 12px;
+  }
+  
+  .notification span {
+    font-size: 13px;
+  }
+}
+
+/* Medium Mobile Devices (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  /* Navigation Bar */
+  .navbar {
+    padding: 0 12px;
+    height: 56px;
+  }
+  
+  .searchbar {
+    max-width: 300px;
+    margin: 0 12px;
+  }
+  
+  .navigation-icons {
+    gap: 12px;
+  }
+  
+  /* Main Layout */
+  .mainbody {
+    height: calc(100vh - 56px);
+    flex-direction: column;
+    position: relative;
+  }
+  
+  .sidebar {
+    width: 280px; /* Fixed width like real YouTube */
+    height: 100vh;
+    border-right: none;
+    border-bottom: none;
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    left: -280px; /* Hidden off-screen by default */
+    z-index: 1000;
+    background: white;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    transition: left 0.3s ease-in-out;
+  }
+  
+  .sidebar.active {
+    left: 0; /* Slide in when active */
+  }
+  
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+  
+  .sidebar-section {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  
+  .sidebar-section:last-child {
+    border-bottom: none;
+  }
+  
+  .subscriptions-section,
+  .explore-section,
+  .youtube-more-section,
+  .settings-section {
+    display: block; /* Show all sections on mobile like real YouTube */
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  
+  .subscriptions-section:last-child,
+  .explore-section:last-child,
+  .youtube-more-section:last-child,
+  .settings-section:last-child {
+    border-bottom: none;
+  }
+  
+  .main-content {
+    order: 1;
+    margin-top: 0; /* Remove problematic margin */
+    width: 100%;
+  }
+  
+  /* Mobile sidebar specific styling */
+  .sidebar .category {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    font-size: 14px;
+    color: #0f0f0f;
+    text-decoration: none;
+    border-radius: 0;
+    height: auto;
+    white-space: normal;
+    flex-shrink: 0;
+  }
+  
+  .sidebar .category:hover {
+    background-color: #f2f2f2;
+  }
+  
+  .sidebar .category.active {
+    background-color: #f2f2f2;
+    font-weight: 500;
+  }
+  
+  .sidebar .category .material-icons {
+    margin-right: 24px;
+    font-size: 24px;
+    color: #606060;
+  }
+  
+  .sidebar .category.active .material-icons {
+    color: #ff0000;
+  }
+  
+  .sidebar h3 {
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #606060;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+  }
+  
+  .sidebar .subscription,
+  .sidebar .explore-item,
+  .sidebar .youtube-item,
+  .sidebar .settings-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 24px;
+    font-size: 14px;
+    color: #0f0f0f;
+    text-decoration: none;
+  }
+  
+  .sidebar .subscription:hover,
+  .sidebar .explore-item:hover,
+  .sidebar .youtube-item:hover,
+  .sidebar .settings-item:hover {
+    background-color: #f2f2f2;
+  }
+  
+  .sidebar .subscription .material-icons,
+  .sidebar .explore-item .material-icons,
+  .sidebar .youtube-item .material-icons,
+  .sidebar .settings-item .material-icons {
+    margin-right: 24px;
+    font-size: 24px;
+    color: #606060;
+  }
+  
+  /* Video Grid */
+  .video-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 0 16px;
+  }
+  
+  /* Recommendations Section */
+  .recommendations-section {
+    padding: 20px 16px;
+  }
+  
+  .recommendation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  
+  /* Notification Container */
+  .notification-container {
+    top: 70px;
+    right: 16px;
+  }
+}
+
+/* Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Navigation Bar */
+  .navbar {
+    padding: 0 16px;
+  }
+  
+  .searchbar {
+    max-width: 400px;
+    margin: 0 16px;
+  }
+  
+  /* Main Layout */
+  .mainbody {
+    flex-direction: row;
+    position: relative;
+  }
+  
+  .sidebar {
+    width: 240px;
+    height: 100%;
+    border-right: 1px solid #e5e5e5;
+    border-bottom: none;
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0;
+    position: static;
+    background: white;
+    box-shadow: none;
+  }
+  
+  .sidebar-overlay {
+    display: none;
+  }
+  
+  .sidebar-section {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+  }
+  
+  .subscriptions-section,
+  .explore-section,
+  .youtube-more-section,
+  .settings-section {
+    display: block;
+  }
+  
+  .main-content {
+    order: 2;
+    margin-top: 0;
+    margin-left: 0; /* Remove problematic margin */
+    flex: 1;
+    width: calc(100% - 240px);
+  }
+  
+  /* Video Grid */
+  .video-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 0 24px;
+  }
+  
+  /* Recommendations Section */
+  .recommendations-section {
+    padding: 24px;
+  }
+  
+  .recommendation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+  }
+  
+  /* Notification Container */
+  .notification-container {
+    top: 80px;
+    right: 24px;
+  }
+}
+
+/* Desktop (1025px and up) */
+@media (min-width: 1025px) {
+  /* Navigation Bar */
+  .navbar {
+    padding: 0 24px;
+  }
+  
+  .searchbar {
+    max-width: 500px;
+    margin: 0 24px;
+  }
+  
+  /* Main Layout */
+  .mainbody {
+    flex-direction: row;
+    position: relative;
+  }
+  
+  .sidebar {
+    width: 240px;
+    height: 100%;
+    border-right: 1px solid #e5e5e5;
+    border-bottom: none;
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0;
+    position: static;
+    background: white;
+    box-shadow: none;
+  }
+  
+  .sidebar-overlay {
+    display: none;
+  }
+  
+  .sidebar-section {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+  }
+  
+  .subscriptions-section,
+  .explore-section,
+  .youtube-more-section,
+  .settings-section {
+    display: block;
+  }
+  
+  .main-content {
+    order: 2;
+    margin-top: 0;
+    margin-left: 0; /* Remove problematic margin */
+    flex: 1;
+    width: calc(100% - 240px);
+  }
+  
+  /* Video Grid */
+  .video-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    padding: 0 24px;
+  }
+  
+  /* Recommendations Section */
+  .recommendations-section {
+    padding: 32px;
+  }
+  
+  .recommendation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 24px;
+  }
+  
+  /* Notification Container */
+  .notification-container {
+    top: 80px;
+    right: 24px;
+  }
+}
+
+/* Large Desktop (1440px and up) */
+@media (min-width: 1440px) {
+  .video-grid {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 32px;
+    padding: 0 32px;
+  }
+  
+  .recommendations-section {
+    padding: 40px;
+  }
+  
+  .recommendation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+    gap: 32px;
+  }
+  
+  .notification-container {
+    top: 80px;
+    right: 32px;
+  }
+}
+
+/* Landscape Orientation for Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .navbar {
+    height: 48px;
+  }
+  
+  .mainbody {
+    height: calc(100vh - 48px);
+  }
+  
+  .sidebar {
+    top: 0; /* Keep full height even in landscape */
+    height: 100vh;
+  }
+  
+  .sidebar-overlay {
+    top: 0;
+    height: 100vh;
+  }
+  
+  .main-content {
+    margin-top: 0; /* Remove problematic margin */
+  }
+  
+  .notification-container {
+    top: 55px;
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .thumbnail,
+  .ad-thumbnail {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .navbar,
+  .sidebar,
+  .category-section,
+  .recommendation-actions,
+  .notification-container {
+    display: none;
+  }
+  
+  .main-content {
+    margin-left: 0;
+    margin-top: 0;
+  }
+  
+  .video-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .video {
+    break-inside: avoid;
+  }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark Mode Responsive Adjustments */
+@media (max-width: 768px) {
+  .dark-theme .sidebar {
+    background-color: #0f0f0f;
+    border-bottom-color: #3f3f3f;
+  }
+  
+  .dark-theme .sidebar-overlay {
+    background: rgba(0, 0, 0, 0.7);
+  }
+  
+  .dark-theme .notification-container {
+    top: 60px;
+  }
+}
+
+@media (min-width: 769px) {
+  .dark-theme .sidebar {
+    background-color: #0f0f0f;
+    border-right-color: #3f3f3f;
+  }
+  
+  .dark-theme .notification-container {
+    top: 80px;
+  }
+}

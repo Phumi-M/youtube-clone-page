@@ -1,0 +1,291 @@
+/* Account Page Styles */
+.account-container {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #f9f9f9;
+}
+
+.account-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.account-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.account-header h1 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #0f0f0f;
+  margin: 0 0 8px 0;
+}
+
+.account-header p {
+  font-size: 16px;
+  color: #606060;
+  margin: 0;
+}
+
+.account-tabs {
+  display: flex;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.account-tab {
+  flex: 1;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: #606060;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.account-tab.active {
+  color: #ff0000;
+  border-bottom-color: #ff0000;
+}
+
+.account-tab:hover {
+  color: #0f0f0f;
+}
+
+.account-form {
+  display: none;
+}
+
+.account-form.active {
+  display: block;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #ff0000;
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.1);
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #606060;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.forgot-password {
+  color: #1a73e8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px 16px;
+  background: #ff0000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-bottom: 24px;
+}
+
+.submit-btn:hover {
+  background: #cc0000;
+}
+
+.social-login {
+  text-align: center;
+}
+
+.social-login p {
+  font-size: 14px;
+  color: #606060;
+  margin: 0 0 16px 0;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  background: white;
+  color: #0f0f0f;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.social-btn:hover {
+  background: #f8f9fa;
+  border-color: #bdc1c6;
+}
+
+.social-btn.google {
+  color: #1a73e8;
+}
+
+.social-btn.facebook {
+  color: #1877f2;
+}
+
+/* Dark Mode for Account Page */
+.dark-theme .account-container {
+  background: #0f0f0f;
+}
+
+.dark-theme .account-content {
+  background: #1a1a1a;
+  border: 1px solid #3f3f3f;
+}
+
+.dark-theme .account-header h1 {
+  color: #ffffff;
+}
+
+.dark-theme .account-header p {
+  color: #aaaaaa;
+}
+
+.dark-theme .account-tabs {
+  border-bottom-color: #3f3f3f;
+}
+
+.dark-theme .account-tab {
+  color: #aaaaaa;
+}
+
+.dark-theme .account-tab.active {
+  color: #ff0000;
+}
+
+.dark-theme .account-tab:hover {
+  color: #ffffff;
+}
+
+.dark-theme .form-group input {
+  background: #2d2d2d;
+  border-color: #3f3f3f;
+  color: #ffffff;
+}
+
+.dark-theme .form-group input:focus {
+  border-color: #ff0000;
+}
+
+.dark-theme .checkbox-label {
+  color: #aaaaaa;
+}
+
+.dark-theme .social-login p {
+  color: #aaaaaa;
+}
+
+.dark-theme .social-btn {
+  background: #2d2d2d;
+  border-color: #3f3f3f;
+  color: #ffffff;
+}
+
+.dark-theme .social-btn:hover {
+  background: #3f3f3f;
+}
+
+/* Responsive Account Page */
+@media (max-width: 768px) {
+  .account-container {
+    padding: 16px;
+  }
+  
+  .account-content {
+    padding: 24px;
+  }
+  
+  .account-header h1 {
+    font-size: 24px;
+  }
+  
+  .social-buttons {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .account-content {
+    padding: 20px;
+  }
+  
+  .account-header h1 {
+    font-size: 22px;
+  }
+  
+  .account-header p {
+    font-size: 14px;
+  }
+  
+  .form-group input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  
+  .submit-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}

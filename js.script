@@ -1,0 +1,1009 @@
+// YouTube Clone JavaScript
+// Smart Recommendations System with Error Handling
+document.addEventListener('DOMContentLoaded', function() {
+  // Error handling wrapper
+  function safeExecute(fn, errorMsg = 'An error occurred') {
+    try {
+      return fn();
+    } catch (error) {
+      console.error(errorMsg, error);
+      return null;
+    }
+  }
+
+  // Smart Recommendations System
+  const recommendationTabs = document.querySelectorAll('.category-tab');
+  const recommendationContent = document.getElementById('recommendationContent');
+  const refreshBtn = document.getElementById('refreshRecommendations');
+  const customizeBtn = document.getElementById('customizeRecommendations');
+
+  // Validate elements exist
+  if (!recommendationContent) {
+    console.error('Recommendation content element not found');
+    return;
+  }
+
+  // Main video data for recommendations
+  const mainVideos = [
+    { title: "Amazing JavaScript Tutorial for Beginners 2024", channel: "CodeAcademy", views: "1.2M", time: "3 days ago", thumbnail: "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=1280&h=720&fit=crop&crop=center", videoId: "jNQXAC9IVRw" },
+    { title: "React Hooks Explained - Complete Guide", channel: "ReactMaster", views: "856K", time: "1 week ago", thumbnail: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1280&h=720&fit=crop&crop=center", videoId: "ScMzIvxBSi4" },
+    { title: "Building a Full-Stack Web Application", channel: "DevTutorials", views: "2.1M", time: "5 days ago", thumbnail: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1280&h=720&fit=crop&crop=center", videoId: "9bZkp7q19f0" },
+    { title: "CSS Grid vs Flexbox - Which Should You Use?", channel: "WebDesignPro", views: "743K", time: "2 weeks ago", thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1280&h=720&fit=crop&crop=center", videoId: "dQw4w9WgXcQ" },
+    { title: "Node.js Backend Development Tutorial", channel: "BackendDev", views: "1.5M", time: "4 days ago", thumbnail: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=1280&h=720&fit=crop&crop=center", videoId: "kJQP7kiw5Fk" },
+    { title: "Python Machine Learning Project", channel: "DataScience", views: "3.2M", time: "1 week ago", thumbnail: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1280&h=720&fit=crop&crop=center", videoId: "YQHsXMglC9A" },
+    { title: "Epic Gaming Moments Compilation", channel: "GamerPro", views: "4.8M", time: "2 days ago", thumbnail: "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=1280&h=720&fit=crop&crop=center", videoId: "09R8_2nJtjg" },
+    { title: "Funny Cat Videos That Will Make You Laugh", channel: "CatLovers", views: "6.7M", time: "1 day ago", thumbnail: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=1280&h=720&fit=crop&crop=center", videoId: "fJ9rUzIMcZQ" },
+    { title: "Cooking the Perfect Pasta Recipe", channel: "ChefMaster", views: "2.9M", time: "3 days ago", thumbnail: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1280&h=720&fit=crop&crop=center", videoId: "7wtfhZwyrcc" },
+    { title: "Travel Vlog - Exploring Beautiful Destinations", channel: "TravelVlogger", views: "1.8M", time: "1 week ago", thumbnail: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1280&h=720&fit=crop&crop=center", videoId: "ZZ5LpwO-An4" },
+    { title: "Science Experiments You Can Do at Home", channel: "ScienceFun", views: "5.4M", time: "4 days ago", thumbnail: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1280&h=720&fit=crop&crop=center", videoId: "L_jWHffIx5E" },
+    { title: "Latest Tech News and Updates", channel: "TechNews", views: "892K", time: "6 hours ago", thumbnail: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=1280&h=720&fit=crop&crop=center", videoId: "ScMzIvxBSi4" },
+    { title: "Sports Highlights - Best Goals This Week", channel: "SportsCenter", views: "3.6M", time: "2 days ago", thumbnail: "https://images.unsplash.com/photo-1431324155629-1a6ce1c6fccf?w=1280&h=720&fit=crop&crop=center", videoId: "jNQXAC9IVRw" },
+    { title: "Educational Content - Learn Something New", channel: "EduChannel", views: "1.1M", time: "5 days ago", thumbnail: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1280&h=720&fit=crop&crop=center", videoId: "ScMzIvxBSi4" },
+    { title: "Music Video - Latest Hit Song 2024", channel: "MusicHub", views: "7.2M", time: "1 day ago", thumbnail: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1280&h=720&fit=crop&crop=center", videoId: "9bZkp7q19f0" }
+  ];
+
+  // Recommendation data with dynamic content
+  const recommendationData = {
+    trending: [
+      { title: "🔥 Viral Dance Challenge", channel: "Dance Central", views: "2.1M", time: "2 hours ago", thumbnail: "https://i.ytimg.com/vi/9bZkp7q19f0/maxresdefault.jpg", badge: "TRENDING" },
+      { title: "⚡ Epic Gaming Moment", channel: "Gamer Pro", views: "1.8M", time: "4 hours ago", thumbnail: "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", badge: "HOT" },
+      { title: "🎵 Music Video Premiere", channel: "Music Hub", views: "3.2M", time: "6 hours ago", thumbnail: "https://i.ytimg.com/vi/kJQP7kiw5Fk/maxresdefault.jpg", badge: "NEW" }
+    ],
+    personalized: [
+      { title: "Based on your watch history", channel: "AI Recommendations", views: "856K", time: "1 day ago", thumbnail: "https://i.ytimg.com/vi/YQHsXMglC9A/maxresdefault.jpg", badge: "FOR YOU" },
+      { title: "Similar to videos you liked", channel: "Smart Suggestions", views: "1.2M", time: "2 days ago", thumbnail: "https://i.ytimg.com/vi/09R8_2nJtjg/maxresdefault.jpg", badge: "MATCH" },
+      { title: "Recommended by AI", channel: "Personalized Feed", views: "743K", time: "3 days ago", thumbnail: "https://i.ytimg.com/vi/fJ9rUzIMcZQ/maxresdefault.jpg", badge: "AI" }
+    ],
+    new: [
+      { title: "Brand New Release", channel: "Fresh Content", views: "456K", time: "30 minutes ago", thumbnail: "https://i.ytimg.com/vi/7wtfhZwyrcc/maxresdefault.jpg", badge: "JUST UPLOADED" },
+      { title: "Latest Tech Review", channel: "Tech Today", views: "234K", time: "1 hour ago", thumbnail: "https://i.ytimg.com/vi/ZZ5LpwO-An4/maxresdefault.jpg", badge: "NEW" },
+      { title: "Fresh Tutorial", channel: "Learn Fast", views: "678K", time: "2 hours ago", thumbnail: "https://i.ytimg.com/vi/L_jWHffIx5E/maxresdefault.jpg", badge: "FRESH" }
+    ],
+    similar: [
+      { title: "More like this", channel: "Similar Content", views: "1.5M", time: "1 day ago", thumbnail: "https://i.ytimg.com/vi/ScMzIvxBSi4/maxresdefault.jpg", badge: "SIMILAR" },
+      { title: "Related video", channel: "Content Network", views: "892K", time: "2 days ago", thumbnail: "https://i.ytimg.com/vi/jNQXAC9IVRw/maxresdefault.jpg", badge: "RELATED" },
+      { title: "You might also like", channel: "Recommendation Engine", views: "1.1M", time: "3 days ago", thumbnail: "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", badge: "MATCH" }
+    ]
+  };
+
+  // Load recommendation content with error handling
+  function loadRecommendations(category) {
+    return safeExecute(() => {
+      let content;
+      
+      if (category === 'personalized') {
+        // For "Recommended for You", show random videos from main videos
+        const shuffledVideos = [...mainVideos].sort(() => Math.random() - 0.5);
+        content = shuffledVideos.slice(0, 4).map(video => ({
+          ...video,
+          badge: 'RECOMMENDED'
+        }));
+      } else {
+        // For all other categories, show videos from main videos with appropriate badges
+        const shuffledVideos = [...mainVideos].sort(() => Math.random() - 0.5);
+        content = shuffledVideos.slice(0, 3).map((video, index) => ({
+          ...video,
+          badge: category === 'trending' ? (index === 0 ? 'TRENDING' : index === 1 ? 'HOT' : 'NEW') :
+                category === 'new' ? 'NEW' :
+                category === 'similar' ? 'SIMILAR' : 'VIDEO'
+        }));
+      }
+      
+      if (!content || !Array.isArray(content)) {
+        console.error(`No content found for category: ${category}`);
+        return;
+      }
+
+      recommendationContent.innerHTML = '';
+      
+      content.forEach((item, index) => {
+        if (!item || !item.title || !item.thumbnail) {
+          console.warn(`Invalid item at index ${index}:`, item);
+          return;
+        }
+
+        const recommendationItem = document.createElement('div');
+        recommendationItem.className = 'recommendation-item';
+        recommendationItem.style.animationDelay = `${index * 0.1}s`;
+        
+        const videoId = item.videoId || item.thumbnail.split('/vi/')[1].split('/')[0];
+        
+        recommendationItem.innerHTML = `
+          <div class="recommendation-thumbnail" onclick="openVideo('${videoId}')">
+            <img src="${item.thumbnail}" alt="${item.title}" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg'">
+            <div class="recommendation-badge">${item.badge || 'VIDEO'}</div>
+            <div class="recommendation-duration">${Math.floor(Math.random() * 10) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}</div>
+            <div class="play-overlay">
+              <i class="material-icons">play_arrow</i>
+            </div>
+          </div>
+          <div class="recommendation-info">
+            <h3 class="recommendation-title">${item.title}</h3>
+            <p class="recommendation-channel">${item.channel || 'Unknown Channel'}</p>
+            <p class="recommendation-stats">${item.views || '0'} views • ${item.time || 'Unknown time'}</p>
+          </div>
+        `;
+        
+        recommendationContent.appendChild(recommendationItem);
+      });
+    }, 'Error loading recommendations');
+  }
+
+  // Tab switching functionality with error handling
+  // Category tabs functionality
+  recommendationTabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      safeExecute(() => {
+        recommendationTabs.forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        const category = this.getAttribute('data-category');
+        if (!category) {
+          console.error('No category found for tab');
+          return;
+        }
+        
+        loadRecommendations(category);
+        
+        // Add loading animation
+        recommendationContent.style.opacity = '0.5';
+        setTimeout(() => {
+          recommendationContent.style.opacity = '1';
+        }, 300);
+      }, 'Error switching tabs');
+    });
+  });
+
+  // Refresh recommendations with error handling
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', function() {
+      safeExecute(() => {
+        const button = this;
+        button.style.transform = 'rotate(360deg)';
+        setTimeout(() => {
+          button.style.transform = 'rotate(0deg)';
+        }, 500);
+        
+        showNotification('Recommendations refreshed! 🔄', 'success');
+        const currentCategory = getCurrentCategory();
+        loadRecommendations(currentCategory);
+      }, 'Error refreshing recommendations');
+    });
+  }
+
+  // Customize recommendations with error handling
+  if (customizeBtn) {
+    customizeBtn.addEventListener('click', function() {
+      safeExecute(() => {
+        showNotification('Customization panel coming soon! ⚙️', 'info');
+      }, 'Error opening customization');
+    });
+  }
+
+  // Load initial recommendations immediately
+  loadRecommendations('trending');
+
+  // Video Grid Functionality
+  const videoGrid = document.getElementById('videoGrid');
+  const loadingSkeleton = document.getElementById('loadingSkeleton');
+
+  // Function to create video element
+  function createVideoElement(video) {
+    const videoElement = document.createElement('div');
+    videoElement.className = 'video';
+    videoElement.style.animationDelay = `${Math.random() * 0.5}s`;
+    
+    const videoId = video.videoId || video.thumbnail.split('/vi/')[1].split('/')[0];
+    const duration = `${Math.floor(Math.random() * 10) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`;
+    
+    videoElement.innerHTML = `
+      <div class="thumbnail" onclick="openVideo('${videoId}')">
+        <img src="${video.thumbnail}" alt="${video.title}" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg'">
+        <div class="duration">${duration}</div>
+        <div class="play-overlay">
+          <i class="material-icons">play_arrow</i>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="channel-avatar">
+          <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(video.channel)}&background=random&color=fff" alt="${video.channel}" onerror="this.src='https://ui-avatars.com/api/?name=Channel&background=666&color=fff'">
+        </div>
+        <div class="video-details">
+          <h3 class="video-title">${video.title}</h3>
+          <p class="channel-name">${video.channel}</p>
+          <p class="video-stats">${video.views} views • ${video.time}</p>
+        </div>
+      </div>
+    `;
+    
+    return videoElement;
+  }
+
+  // Function to load videos into grid
+  function loadVideoGrid() {
+    return safeExecute(() => {
+      if (!videoGrid) {
+        console.error('Video grid element not found');
+        return;
+      }
+
+      console.log('Video grid element found:', videoGrid);
+
+      // Hide loading skeleton
+      if (loadingSkeleton) {
+        loadingSkeleton.classList.remove('show');
+        console.log('Loading skeleton hidden');
+      }
+
+      // Clear existing videos
+      videoGrid.innerHTML = '';
+
+      // Shuffle and take first 12 videos
+      const shuffledVideos = [...mainVideos].sort(() => Math.random() - 0.5);
+      const videosToShow = shuffledVideos.slice(0, 12);
+      console.log('Videos to show:', videosToShow.length);
+
+      // Add videos to grid with staggered animation
+      videosToShow.forEach((video, index) => {
+        const videoElement = createVideoElement(video);
+        videoElement.style.animationDelay = `${index * 0.1}s`;
+        videoGrid.appendChild(videoElement);
+      });
+
+      console.log('Videos added to grid. Total children:', videoGrid.children.length);
+
+      // Add click handlers for video elements
+      const videoElements = videoGrid.querySelectorAll('.video');
+      videoElements.forEach(videoEl => {
+        videoEl.addEventListener('click', function() {
+          const thumbnail = this.querySelector('.thumbnail');
+          if (thumbnail) {
+            thumbnail.click();
+          }
+        });
+      });
+
+    }, 'Error loading video grid');
+  }
+
+  // Function to filter videos by category
+  function filterVideosByCategory(category) {
+    return safeExecute(() => {
+      if (!videoGrid) return;
+
+      // Show loading skeleton
+      if (loadingSkeleton) {
+        loadingSkeleton.classList.add('show');
+      }
+
+      // Clear existing videos
+      videoGrid.innerHTML = '';
+
+      // Simulate filtering delay
+      setTimeout(() => {
+        let filteredVideos = [...mainVideos];
+
+        // Apply category filter (simplified filtering)
+        if (category !== 'all') {
+          // For demo purposes, just shuffle the videos
+          filteredVideos = filteredVideos.sort(() => Math.random() - 0.5);
+        }
+
+        // Take first 12 videos
+        const videosToShow = filteredVideos.slice(0, 12);
+
+        // Hide loading skeleton
+        if (loadingSkeleton) {
+          loadingSkeleton.classList.remove('show');
+        }
+
+        // Add videos to grid
+        videosToShow.forEach((video, index) => {
+          const videoElement = createVideoElement(video);
+          videoElement.style.animationDelay = `${index * 0.1}s`;
+          videoGrid.appendChild(videoElement);
+        });
+
+        // Add click handlers
+        const videoElements = videoGrid.querySelectorAll('.video');
+        videoElements.forEach(videoEl => {
+          videoEl.addEventListener('click', function() {
+            const thumbnail = this.querySelector('.thumbnail');
+            if (thumbnail) {
+              thumbnail.click();
+            }
+          });
+        });
+
+      }, 800);
+    }, 'Error filtering videos');
+  }
+
+  // Load initial video grid
+  console.log('Loading video grid with', mainVideos.length, 'videos');
+  loadVideoGrid();
+
+  // Hamburger Menu Toggle
+  const menuButton = document.getElementById('menuButton');
+  const sidebar = document.getElementById('sidebar');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+  const mainContent = document.querySelector('.main-content');
+  
+  if (menuButton && sidebar) {
+    menuButton.addEventListener('click', function() {
+      sidebar.classList.toggle('collapsed');
+      
+      // Toggle expanded class on main content
+      if (mainContent) {
+        mainContent.classList.toggle('expanded');
+      }
+      
+      // Show/hide overlay on mobile
+      if (window.innerWidth <= 768) {
+        sidebarOverlay.classList.toggle('active');
+      }
+    });
+    
+    // Close sidebar when clicking overlay
+    if (sidebarOverlay) {
+      sidebarOverlay.addEventListener('click', function() {
+        sidebar.classList.add('collapsed');
+        if (mainContent) {
+          mainContent.classList.remove('expanded');
+        }
+        sidebarOverlay.classList.remove('active');
+      });
+    }
+    
+    // Close sidebar on escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !sidebar.classList.contains('collapsed')) {
+        sidebar.classList.add('collapsed');
+        if (mainContent) {
+          mainContent.classList.remove('expanded');
+        }
+        sidebarOverlay.classList.remove('active');
+      }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        sidebarOverlay.classList.remove('active');
+      }
+    });
+  }
+
+  // Category Filters with Scroll Functionality
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const filterContainer = document.getElementById('filterContainer');
+  const scrollLeftBtn = document.getElementById('scrollLeft');
+  const scrollRightBtn = document.getElementById('scrollRight');
+  
+  // Filter button functionality
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      
+      // Get filter category
+      const category = this.getAttribute('data-filter') || 'all';
+      
+      // Filter videos in the grid
+      filterVideosByCategory(category);
+      
+      // Show notification
+      showNotification('Filtered by: ' + this.textContent, 'success');
+    });
+  });
+  
+  // Scroll functionality
+  if (scrollLeftBtn && scrollRightBtn && filterContainer) {
+    const scrollAmount = 200;
+    
+    scrollLeftBtn.addEventListener('click', function() {
+      filterContainer.scrollBy({
+        left: -scrollAmount,
+        behavior: 'smooth'
+      });
+    });
+    
+    scrollRightBtn.addEventListener('click', function() {
+      filterContainer.scrollBy({
+        left: scrollAmount,
+        behavior: 'smooth'
+      });
+    });
+    
+    // Show/hide scroll buttons based on scroll position
+    function updateScrollButtons() {
+      const { scrollLeft, scrollWidth, clientWidth } = filterContainer;
+      
+      scrollLeftBtn.style.display = scrollLeft > 0 ? 'flex' : 'none';
+      scrollRightBtn.style.display = scrollLeft < scrollWidth - clientWidth ? 'flex' : 'none';
+    }
+    
+    // Initial check
+    updateScrollButtons();
+    
+    // Update on scroll
+    filterContainer.addEventListener('scroll', updateScrollButtons);
+    
+    // Update on resize
+    window.addEventListener('resize', updateScrollButtons);
+  }
+
+  // Video Modal
+  const videos = document.querySelectorAll('.video');
+  const videoModal = document.getElementById('videoModal');
+  const closeModal = document.getElementById('closeModal');
+  
+  videos.forEach(video => {
+    video.addEventListener('click', function() {
+      videoModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  
+  closeModal.addEventListener('click', function() {
+    videoModal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+  });
+
+  // Enhanced Notification System with error handling
+  function showNotification(message, type = 'info') {
+    return safeExecute(() => {
+      const container = document.getElementById('notificationContainer');
+      if (!container) {
+        console.error('Notification container not found');
+        return;
+      }
+
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.innerHTML = `
+        <i class="material-icons">${type === 'success' ? 'check_circle' : 'info'}</i>
+        <span>${message}</span>
+        <button class="close-notification" aria-label="Close notification">
+          <i class="material-icons">close</i>
+        </button>
+      `;
+      
+      container.appendChild(notification);
+      
+      // Auto remove after 3 seconds
+      const autoRemove = setTimeout(() => {
+        if (notification.parentNode) {
+          notification.remove();
+        }
+      }, 3000);
+      
+      // Close button functionality
+      const closeBtn = notification.querySelector('.close-notification');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function() {
+          clearTimeout(autoRemove);
+          notification.remove();
+        });
+      }
+    }, 'Error showing notification');
+  }
+
+  // Enhanced Loading Functions with error handling
+  function showLoading() {
+    return safeExecute(() => {
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      if (loadingOverlay) {
+        loadingOverlay.style.display = 'flex';
+      }
+    }, 'Error showing loading');
+  }
+  
+  function hideLoading() {
+    return safeExecute(() => {
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      if (loadingOverlay) {
+        loadingOverlay.style.display = 'none';
+      }
+    }, 'Error hiding loading');
+  }
+
+  // Simulate initial loading
+  showLoading();
+  setTimeout(() => {
+    hideLoading();
+    showNotification('Welcome to YouTube Clone! 🎉', 'success');
+  }, 1500);
+
+  // Skip Ad functionality
+  const skipAdBtns = document.querySelectorAll('.skip-ad, .skip-ad-btn');
+  skipAdBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.closest('.ad-banner, .video-ad-overlay').style.display = 'none';
+      showNotification('Ad skipped! Enjoy your content 🎬', 'success');
+    });
+  });
+
+  // Open Video Function
+  function openVideo(videoId) {
+    const videoUrl = `https://www.youtube.com/watch?v=${videoId}`;
+    
+    // Show notification
+    showNotification(`Redirecting to YouTube: ${videoId} 🎬`, 'success');
+    
+    // Add visual feedback
+    if (event && event.currentTarget) {
+      event.currentTarget.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        event.currentTarget.style.transform = 'scale(1)';
+      }, 150);
+    }
+    
+    // Open in new tab after a short delay for visual feedback
+    setTimeout(() => {
+      window.open(videoUrl, '_blank');
+    }, 200);
+  }
+
+  // Make openVideo globally available
+  window.openVideo = openVideo;
+
+  // Function to get current active category
+  function getCurrentCategory() {
+    const activeTab = document.querySelector('.category-tab.active');
+    return activeTab ? activeTab.getAttribute('data-category') : 'personalized';
+  }
+
+  // Login Modal Functions
+  function openLoginModal() {
+    const modal = document.getElementById('loginModal');
+    if (modal) {
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      showNotification('Login/Signup modal opened! 🔐', 'success');
+    }
+  }
+
+  function closeLoginModal() {
+    const modal = document.getElementById('loginModal');
+    if (modal) {
+      modal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+  }
+
+  // Modal Event Listeners
+  const loginModal = document.getElementById('loginModal');
+  const closeLoginModalBtn = document.getElementById('closeLoginModal');
+  const modalTabs = document.querySelectorAll('.modal-tab');
+  const modalForms = document.querySelectorAll('.modal-form');
+
+  // Close modal when clicking outside
+  if (loginModal) {
+    loginModal.addEventListener('click', function(e) {
+      if (e.target === loginModal) {
+        closeLoginModal();
+      }
+    });
+  }
+
+  // Close modal button
+  if (closeLoginModalBtn) {
+    closeLoginModalBtn.addEventListener('click', closeLoginModal);
+  }
+
+  // Tab switching
+  modalTabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const targetTab = this.getAttribute('data-tab');
+      
+      // Update tab states
+      modalTabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      
+      // Update form states
+      modalForms.forEach(form => {
+        form.classList.remove('active');
+        if (form.id === targetTab + 'Form') {
+          form.classList.add('active');
+        }
+      });
+    });
+  });
+
+  // Form submissions
+  const loginForm = document.getElementById('loginForm');
+  const signupForm = document.getElementById('signupForm');
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      showNotification('Login functionality coming soon! 🔐', 'info');
+      closeLoginModal();
+    });
+  }
+
+  if (signupForm) {
+    signupForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      showNotification('Signup functionality coming soon! 📝', 'info');
+      closeLoginModal();
+    });
+  }
+
+  // Social login buttons
+  const socialBtns = document.querySelectorAll('.social-btn');
+  socialBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const platform = this.classList.contains('google') ? 'Google' : 'Facebook';
+      showNotification(`${platform} login coming soon! 🔗`, 'info');
+      closeLoginModal();
+    });
+  });
+
+  // Logo Click Functionality
+  const logoBtn = document.getElementById('logoBtn');
+  
+  if (logoBtn) {
+    logoBtn.addEventListener('click', function() {
+      showNotification('Welcome to YouTube! 🏠', 'success');
+      // Add visual feedback
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+    });
+  }
+
+  // Navbar Icons Functionality
+  const videoCallBtn = document.getElementById('videoCallBtn');
+  const appsBtn = document.getElementById('appsBtn');
+  const notificationsBtn = document.getElementById('notificationsBtn');
+  const accountBtn = document.getElementById('accountBtn');
+
+  // Video Call Button
+  if (videoCallBtn) {
+    videoCallBtn.addEventListener('click', function() {
+      showNotification('Video call feature coming soon! 📹', 'info');
+      // Add visual feedback
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+    });
+  }
+
+  // Apps Button
+  if (appsBtn) {
+    appsBtn.addEventListener('click', function() {
+      showNotification('YouTube Apps menu coming soon! 📱', 'info');
+      // Add visual feedback
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+    });
+  }
+
+  // Notifications Button
+  if (notificationsBtn) {
+    notificationsBtn.addEventListener('click', function() {
+      showNotification('You have 3 new notifications! 🔔', 'success');
+      // Add visual feedback
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+      
+      // Simulate marking notifications as read
+      const badge = this.querySelector('.notification-badge');
+      if (badge) {
+        badge.style.display = 'none';
+        setTimeout(() => {
+          badge.style.display = 'block';
+        }, 3000);
+      }
+    });
+  }
+
+  // Account Button
+  if (accountBtn) {
+    accountBtn.addEventListener('click', function() {
+      openLoginModal();
+      // Add visual feedback
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+    });
+  }
+
+  // Search Functionality
+  const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.getElementById('searchBtn');
+  const micBtn = document.getElementById('micBtn');
+
+  // Search Button
+  if (searchBtn && searchInput) {
+    searchBtn.addEventListener('click', function() {
+      const searchTerm = searchInput.value.trim();
+      if (searchTerm) {
+        showNotification(`Searching for: "${searchTerm}" 🔍`, 'success');
+        // Simulate search results
+        setTimeout(() => {
+          showNotification(`Found 1,234 results for "${searchTerm}"`, 'info');
+        }, 1000);
+      } else {
+        showNotification('Please enter a search term', 'error');
+      }
+    });
+  }
+
+  // Search on Enter Key
+  if (searchInput) {
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchBtn.click();
+      }
+    });
+  }
+
+  // Voice Search (Microphone)
+  if (micBtn) {
+    micBtn.addEventListener('click', function() {
+      showNotification('Voice search activated! 🎤', 'success');
+      // Add visual feedback
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = 'scale(1)';
+      }, 150);
+      // Simulate voice recognition
+      setTimeout(() => {
+        showNotification('Voice search feature coming soon! 🎙️', 'info');
+      }, 2000);
+    });
+  }
+
+  // Show More/Less Subscriptions
+  const showMoreBtn = document.getElementById('showMoreSubscriptions');
+  const hiddenSubscriptions = document.querySelectorAll('.hidden-subscription');
+  
+  if (showMoreBtn && hiddenSubscriptions.length > 0) {
+    let isExpanded = false;
+    
+    showMoreBtn.addEventListener('click', function() {
+      isExpanded = !isExpanded;
+      
+      if (isExpanded) {
+        // Show hidden subscriptions
+        hiddenSubscriptions.forEach(sub => {
+          sub.classList.add('show');
+        });
+        
+        // Update button text and icon
+        showMoreBtn.innerHTML = '<i class="material-icons">expand_less</i><span>Show less</span>';
+        showMoreBtn.classList.add('expanded');
+        
+        showNotification('Showing more subscriptions 📺', 'success');
+      } else {
+        // Hide subscriptions
+        hiddenSubscriptions.forEach(sub => {
+          sub.classList.remove('show');
+        });
+        
+        // Update button text and icon
+        showMoreBtn.innerHTML = '<i class="material-icons">expand_more</i><span>Show 15 more</span>';
+        showMoreBtn.classList.remove('expanded');
+        
+        showNotification('Showing fewer subscriptions 📺', 'success');
+      }
+    });
+  }
+
+  // Dark Mode Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+  
+  if (themeToggle) {
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      body.classList.add('dark-theme');
+      themeToggle.innerHTML = '<i class="material-icons">light_mode</i>';
+    }
+    
+    themeToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      body.classList.toggle('dark-theme');
+      
+      if (body.classList.contains('dark-theme')) {
+        localStorage.setItem('theme', 'dark');
+        themeToggle.innerHTML = '<i class="material-icons">light_mode</i>';
+        showNotification('Dark mode enabled 🌙', 'success');
+      } else {
+        localStorage.setItem('theme', 'light');
+        themeToggle.innerHTML = '<i class="material-icons">dark_mode</i>';
+        showNotification('Light mode enabled ☀️', 'success');
+      }
+    });
+    
+    // Add visual feedback
+    themeToggle.style.cursor = 'pointer';
+    themeToggle.style.userSelect = 'none';
+  }
+
+  // Playable Ad Functionality
+  const adVideo = document.getElementById('adVideo');
+  const adPlayBtn = document.getElementById('adPlayBtn');
+  const adPlayOverlay = document.getElementById('adPlayOverlay');
+  const adControlsOverlay = document.getElementById('adControlsOverlay');
+  const adVideoContainer = document.querySelector('.ad-video-container');
+  const adPlayPauseBtn = document.getElementById('adPlayPauseBtn');
+  const adMuteBtn = document.getElementById('adMuteBtn');
+  const adSkipBtn = document.getElementById('adSkipBtn');
+  const adProgress = document.getElementById('adProgress');
+  const adCurrentTime = document.getElementById('adCurrentTime');
+  const adDuration = document.getElementById('adDuration');
+  const adProgressBar = document.querySelector('.ad-progress-bar');
+
+  if (adVideo && adPlayBtn && adPlayOverlay) {
+    // Auto-start the sponsored video immediately when page loads
+    setTimeout(() => {
+      playAdVideo();
+    }, 1000); // Start after 1 second to ensure page is loaded
+
+    // Play button click
+    adPlayBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      playAdVideo();
+    });
+
+    // Video container click
+    adPlayOverlay.addEventListener('click', function() {
+      playAdVideo();
+    });
+
+    // Play/Pause button
+    if (adPlayPauseBtn) {
+      adPlayPauseBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleAdPlayPause();
+      });
+    }
+
+    // Mute button
+    if (adMuteBtn) {
+      adMuteBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleAdMute();
+      });
+    }
+
+    // Skip button
+    if (adSkipBtn) {
+      adSkipBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        skipAd();
+      });
+    }
+
+    // Progress bar click
+    if (adProgressBar) {
+      adProgressBar.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const rect = this.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const percentage = clickX / rect.width;
+        const newTime = percentage * adVideo.duration;
+        adVideo.currentTime = newTime;
+      });
+    }
+
+    // Video event listeners
+    adVideo.addEventListener('loadedmetadata', function() {
+      updateAdDuration();
+    });
+
+    adVideo.addEventListener('timeupdate', function() {
+      updateAdProgress();
+      updateAdCurrentTime();
+    });
+
+    adVideo.addEventListener('play', function() {
+      adVideoContainer.classList.add('playing');
+      if (adPlayPauseBtn) {
+        adPlayPauseBtn.innerHTML = '<i class="material-icons">pause</i>';
+      }
+    });
+
+    adVideo.addEventListener('pause', function() {
+      if (adPlayPauseBtn) {
+        adPlayPauseBtn.innerHTML = '<i class="material-icons">play_arrow</i>';
+      }
+    });
+
+    adVideo.addEventListener('ended', function() {
+      adVideoContainer.classList.remove('playing');
+      showNotification('Sponsored content completed! 🔄', 'success');
+      // Show play overlay for next loop
+      if (adPlayOverlay) {
+        adPlayOverlay.style.display = 'flex';
+      }
+      // Restart the video for looping
+      setTimeout(() => {
+        playAdVideo();
+      }, 2000); // Wait 2 seconds before restarting
+    });
+
+    // Functions
+    function playAdVideo() {
+      // Ensure video is muted for autoplay compliance
+      adVideo.muted = true;
+      
+      adVideo.play().then(() => {
+        showNotification('Sponsored content is playing! 📺', 'info');
+        // Hide the play overlay when video starts
+        if (adPlayOverlay) {
+          adPlayOverlay.style.display = 'none';
+        }
+      }).catch(error => {
+        console.error('Error playing ad video:', error);
+        showNotification('Error playing sponsored content', 'error');
+        // Show play overlay if autoplay fails
+        if (adPlayOverlay) {
+          adPlayOverlay.style.display = 'flex';
+        }
+      });
+    }
+
+    function toggleAdPlayPause() {
+      if (adVideo.paused) {
+        adVideo.play();
+      } else {
+        adVideo.pause();
+      }
+    }
+
+    function toggleAdMute() {
+      adVideo.muted = !adVideo.muted;
+      if (adMuteBtn) {
+        adMuteBtn.innerHTML = adVideo.muted ? 
+          '<i class="material-icons">volume_off</i>' : 
+          '<i class="material-icons">volume_up</i>';
+      }
+    }
+
+    function skipAd() {
+      adVideo.pause();
+      adVideoContainer.classList.remove('playing');
+      showNotification('Ad skipped! ⏭️', 'success');
+    }
+
+    function updateAdProgress() {
+      if (adVideo.duration) {
+        const percentage = (adVideo.currentTime / adVideo.duration) * 100;
+        adProgress.style.width = percentage + '%';
+      }
+    }
+
+    function updateAdCurrentTime() {
+      if (adCurrentTime) {
+        adCurrentTime.textContent = formatTime(adVideo.currentTime);
+      }
+    }
+
+    function updateAdDuration() {
+      if (adDuration) {
+        adDuration.textContent = formatTime(adVideo.duration);
+      }
+    }
+
+    function formatTime(seconds) {
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = Math.floor(seconds % 60);
+      return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+    }
+  }
+});

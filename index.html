@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <title>YouTube Clone</title>
+</head>
+<body>
+  <!-- navbar -->
+  <div class="navbar">
+    <div class="left-section">
+      <button class="menu-button" id="menuButton">
+        <i class="material-icons">menu</i>
+      </button>
+        <div class="logo" id="logoBtn">
+          <span class="logo-text">YouTube</span>
+        </div>
+    </div>
+
+    <!-- searchbar -->
+    <div class="searchbar">
+      <div class="search">
+        <input type="text" placeholder="search" id="searchInput">
+        <button id="searchBtn"><i class="material-icons">search</i></button>
+      </div>
+      <button class="mic-btn" id="micBtn" title="Search with your voice">
+        <i class="material-icons">keyboard_voice</i>
+      </button>
+    </div>
+
+    <!-- navigation icons -->
+    <div class="navigation-icons">
+      <button class="theme-toggle" id="themeToggle" title="🌙 Toggle Dark Mode | Click to switch themes">
+        <i class="material-icons">dark_mode</i>
+      </button>
+      <button class="nav-icon" id="videoCallBtn" title="Start a video call">
+        <i class="material-icons">video_call</i>
+      </button>
+      <button class="nav-icon" id="appsBtn" title="YouTube Apps">
+        <i class="material-icons">apps</i>
+      </button>
+      <button class="nav-icon" id="notificationsBtn" title="Notifications">
+        <i class="material-icons">notifications</i>
+        <span class="notification-badge">3</span>
+      </button>
+      <a href="account.html" class="nav-icon" title="Account">
+        <i class="material-icons">account_circle</i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+  <!-- mainbody holds sidebar + videos -->
+  <div class="mainbody">
+    
+    <!-- sidebar categories -->
+    <div class="sidebar" id="sidebar">
+      <!-- Main Navigation -->
+      <div class="sidebar-section">
+        <div class="category active">
+          <i class="material-icons">home</i>
+          <span>Home</span>
+        </div>
+        <div class="category">
+          <i class="material-icons">explore</i>
+          <span>Explore</span>
+        </div>
+        <div class="category">
+          <i class="material-icons">smart_display</i>
+          <span>Shorts</span>
+        </div>
+        <div class="category">
+          <i class="material-icons">subscriptions</i>
+          <span>Subscriptions</span>
+        </div>
+      </div>
+
+      <!-- Library Section -->
+      <div class="sidebar-section">
+        <div class="category">
+          <i class="material-icons">video_library</i>
+          <span>Library</span>
+        </div>
+        <div class="category">
+          <i class="material-icons">history</i>
+          <span>History</span>
+        </div>
+        <div class="category">
+          <i class="material-icons">video_call</i>
+          <span>Your videos</span>
+        </div>
+        <div class="category">
+          <i class="material-icons">watch_later</i>
+          <span>Watch later</span>
+        </div>
+        <div class="category">
+          <i class="material-icons">thumb_up</i>
+          <span>Liked videos</span>
+        </div>
+        <div class="category">
+          <i class="material-icons">download</i>
+          <span>Downloads</span>
+        </div>
+      </div>
+
+      <!-- Subscriptions Section -->
+      <div class="subscriptions-section">
+        <div class="section-header">
+          <h3>Subscriptions</h3>
+          <button class="manage-subscriptions">
+            <i class="material-icons">tune</i>
+          </button>
+        </div>
+        
+        <!-- Popular Channels -->
+        <div class="subscription">
+          <i class="material-icons">emoji_events</i>
+          <span>MrBeast</span>
+          <div class="live-indicator">LIVE</div>
+        </div>
+        <div class="subscription">
+          <i class="material-icons">videogame_asset</i>
+          <span>PewDiePie</span>
+        </div>
+        <div class="subscription">
+          <i class="material-icons">science</i>
+          <span>Mark Rober</span>
+          <div class="new-video-indicator">3</div>
+        </div>
+        <div class="subscription">
+          <i class="material-icons">science</i>
+          <span>Veritasium</span>
+        </div>
+        <div class="subscription">
+          <i class="material-icons">phone_android</i>
+          <span>Marques Brownlee</span>
+          <div class="new-video-indicator">1</div>
+        </div>
+        <div class="subscription">
+          <i class="material-icons">computer</i>
+          <span>Linus Tech Tips</span>
+        </div>
+        
+        <!-- Hidden subscriptions (shown when "Show more" is clicked) -->
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">functions</i>
+          <span>3Blue1Brown</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">auto_awesome</i>
+          <span>Kurzgesagt</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">explore</i>
+          <span>Tom Scott</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">psychology</i>
+          <span>Vsauce</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">calculate</i>
+          <span>Numberphile</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">memory</i>
+          <span>Computerphile</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">menu_book</i>
+          <span>Crash Course</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">biotech</i>
+          <span>SciShow</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">speed</i>
+          <span>MinutePhysics</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">public</i>
+          <span>MinuteEarth</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">experiment</i>
+          <span>AsapSCIENCE</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">rocket_launch</i>
+          <span>SciShow Space</span>
+        </div>
+        <div class="subscription hidden-subscription">
+          <i class="material-icons">psychology</i>
+          <span>SciShow Psych</span>
+        </div>
+        
+        <button class="show-more-subscriptions" id="showMoreSubscriptions">
+          <i class="material-icons">expand_more</i>
+          <span>Show 15 more</span>
+        </button>
+      </div>
+
+      <!-- Explore Section -->
+      <div class="explore-section">
+        <h3>Explore</h3>
+        <div class="explore-item">
+          <i class="material-icons">whatshot</i>
+          <span>Trending</span>
+        </div>
+        <div class="explore-item">
+          <i class="material-icons">music_note</i>
+          <span>Music</span>
+        </div>
+        <div class="explore-item">
+          <i class="material-icons">sports_esports</i>
+          <span>Gaming</span>
+        </div>
+        <div class="explore-item">
+          <i class="material-icons">article</i>
+          <span>News</span>
+        </div>
+        <div class="explore-item">
+          <i class="material-icons">emoji_events</i>
+          <span>Sports</span>
+        </div>
+        <div class="explore-item">
+          <i class="material-icons">school</i>
+          <span>Learning</span>
+        </div>
+      </div>
+
+      <!-- More from YouTube -->
+      <div class="youtube-more-section">
+        <h3>More from YouTube</h3>
+        <div class="youtube-item">
+          <i class="material-icons">play_circle_outline</i>
+          <span>YouTube Premium</span>
+        </div>
+        <div class="youtube-item">
+          <i class="material-icons">library_music</i>
+          <span>YouTube Music</span>
+        </div>
+        <div class="youtube-item">
+          <i class="material-icons">child_care</i>
+          <span>YouTube Kids</span>
+        </div>
+        <div class="youtube-item">
+          <i class="material-icons">live_tv</i>
+          <span>YouTube TV</span>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="settings-section">
+        <div class="settings-item">
+          <i class="material-icons">settings</i>
+          <span>Settings</span>
+        </div>
+        <div class="settings-item">
+          <i class="material-icons">flag</i>
+          <span>Report history</span>
+        </div>
+        <div class="settings-item">
+          <i class="material-icons">help_outline</i>
+          <span>Help</span>
+        </div>
+        <div class="settings-item">
+          <i class="material-icons">feedback</i>
+          <span>Send feedback</span>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div class="sidebar-footer">
+        <div class="footer-section">
+          <span>About</span>
+          <span>Press</span>
+          <span>Copyright</span>
+          <span>Contact us</span>
+          <span>Creators</span>
+          <span>Advertise</span>
+          <span>Developers</span>
+        </div>
+        <div class="footer-section">
+          <span>Terms</span>
+          <span>Privacy</span>
+          <span>Policy & Safety</span>
+          <span>How YouTube works</span>
+          <span>Test new features</span>
+        </div>
+        <span class="copyright">&copy; 2025 Google LLC</span>
+      </div>
+    </div>
+
+    <!-- Main content area -->
+    <div class="main-content">
+      <!-- Category Filters -->
+      <div class="category-filters">
+        <div class="filter-scroll-container">
+          <button class="scroll-btn scroll-left" id="scrollLeft">
+            <i class="material-icons">chevron_left</i>
+          </button>
+          <div class="filter-buttons-container" id="filterContainer">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="music">Music</button>
+            <button class="filter-btn" data-filter="gaming">Gaming</button>
+            <button class="filter-btn" data-filter="tech">Tech</button>
+            <button class="filter-btn" data-filter="comedy">Comedy</button>
+            <button class="filter-btn" data-filter="education">Education</button>
+            <button class="filter-btn" data-filter="news">News</button>
+            <button class="filter-btn" data-filter="sports">Sports</button>
+            <button class="filter-btn" data-filter="entertainment">Entertainment</button>
+            <button class="filter-btn" data-filter="howto">Howto & Style</button>
+            <button class="filter-btn" data-filter="people">People & Blogs</button>
+            <button class="filter-btn" data-filter="science">Science & Technology</button>
+            <button class="filter-btn" data-filter="travel">Travel & Events</button>
+            <button class="filter-btn" data-filter="autos">Autos & Vehicles</button>
+            <button class="filter-btn" data-filter="pets">Pets & Animals</button>
+            <button class="filter-btn" data-filter="shows">Shows</button>
+            <button class="filter-btn" data-filter="movies">Movies</button>
+            <button class="filter-btn" data-filter="animation">Animation</button>
+            <button class="filter-btn" data-filter="diy">DIY</button>
+            <button class="filter-btn" data-filter="cooking">Cooking</button>
+          </div>
+          <button class="scroll-btn scroll-right" id="scrollRight">
+            <i class="material-icons">chevron_right</i>
+          </button>
+        </div>
+      </div>
+      <!-- Smart Recommendations Section -->
+      <div class="recommendations-section">
+        <div class="recommendations-header">
+          <h2>Recommended for you</h2>
+          <div class="recommendation-controls">
+            <button class="refresh-recommendations" id="refreshRecommendations">
+              <i class="material-icons">refresh</i>
+              Refresh
+            </button>
+            <button class="customize-recommendations" id="customizeRecommendations">
+              <i class="material-icons">tune</i>
+              Customize
+            </button>
+          </div>
+        </div>
+        
+        <div class="recommendation-categories">
+          <div class="category-tab active" data-category="trending">
+            <i class="material-icons">trending_up</i>
+            <span>Trending</span>
+            <div class="trending-badge">HOT</div>
+          </div>
+          <div class="category-tab" data-category="personalized">
+            <i class="material-icons">person</i>
+            <span>For You</span>
+            <div class="personalized-badge">AI</div>
+          </div>
+          <div class="category-tab" data-category="new">
+            <i class="material-icons">new_releases</i>
+            <span>New</span>
+            <div class="new-badge">NEW</div>
+          </div>
+          <div class="category-tab" data-category="similar">
+            <i class="material-icons">recommend</i>
+            <span>Similar</span>
+            <div class="similar-badge">MATCH</div>
+          </div>
+        </div>
+
+        <div class="recommendation-content" id="recommendationContent">
+          <!-- Dynamic content will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Ad Banner -->
+      <div class="ad-banner" id="adBanner">
+        <div class="ad-content">
+          <div class="ad-video-container">
+            <video id="adVideo" class="ad-video" poster="https://i.ytimg.com/vi/jNQXAC9IVRw/maxresdefault.jpg" preload="metadata" autoplay muted loop>
+              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+             
+            </video>
+            <div class="ad-play-overlay" id="adPlayOverlay">
+              <button class="ad-play-btn" id="adPlayBtn">
+                <i class="material-icons">play_arrow</i>
+              </button>
+              <div class="ad-info-overlay">
+                <h3>Sponsored Content</h3>
+                <p>Premium Gaming Experience</p>
+              </div>
+            </div>
+            <div class="ad-controls-overlay" id="adControlsOverlay">
+              <div class="ad-progress-bar">
+                <div class="ad-progress" id="adProgress"></div>
+              </div>
+              <div class="ad-controls-row">
+                <button class="ad-control-btn" id="adPlayPauseBtn">
+                  <i class="material-icons">play_arrow</i>
+                </button>
+                <div class="ad-time-display">
+                  <span id="adCurrentTime">0:00</span> / <span id="adDuration">0:00</span>
+                </div>
+                <button class="ad-control-btn" id="adMuteBtn">
+                  <i class="material-icons">volume_up</i>
+                </button>
+                <button class="ad-skip-btn" id="adSkipBtn">Skip Ad</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Ad Overlay -->
+      <div class="video-ad-overlay">
+        <div class="video-ad">
+          <div class="ad-thumbnail">
+            <img src="https://i.ytimg.com/vi/ScMzIvxBSi4/maxresdefault.jpg" alt="Ad Video">
+            <div class="play-button">
+              <i class="material-icons">play_arrow</i>
+            </div>
+          </div>
+          <div class="ad-info">
+            <h3>Premium Gaming Content Available</h3>
+            <p>Upgrade to YouTube Premium for ad-free gaming experience</p>
+            <div class="ad-controls">
+              <span class="ad-timer">Ad 1 of 2</span>
+              <button class="skip-ad-btn">Skip Ad</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+     <!-- Video Grid -->
+        <div class="video-grid" id="videoGrid">
+            <!-- Videos will be dynamically loaded here -->
+        </div>
+
+        <!-- Loading Skeleton -->
+        <div class="loading-skeleton" id="loadingSkeleton">
+            <div class="skeleton-card">
+                <div class="skeleton-thumbnail"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-details">
+                        <div class="skeleton-title"></div>
+                        <div class="skeleton-channel"></div>
+                        <div class="skeleton-stats"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-thumbnail"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-details">
+                        <div class="skeleton-title"></div>
+                        <div class="skeleton-channel"></div>
+                        <div class="skeleton-stats"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-thumbnail"></div>
+                <div class="skeleton-info">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-details">
+                        <div class="skeleton-title"></div>
+                        <div class="skeleton-channel"></div>
+                        <div class="skeleton-stats"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">
+                <span class="material-icons">close</span>
+            </button>
+            <div class="video-player">
+                <div class="player-placeholder">
+                    <span class="material-icons">play_circle_filled</span>
+                    <p>Video Player</p>
+                </div>
+            </div>
+            <div class="video-info-modal">
+                <h2 id="modalVideoTitle">Video Title</h2>
+                <div class="video-meta">
+                    <span id="modalVideoViews">1.2M views</span>
+                    <span id="modalVideoDate">2 days ago</span>
+                </div>
+                <div class="video-actions">
+                    <button class="action-button">
+                        <span class="material-icons">thumb_up</span>
+                        <span>Like</span>
+                    </button>
+                    <button class="action-button">
+                        <span class="material-icons">thumb_down</span>
+                        <span>Dislike</span>
+                    </button>
+                    <button class="action-button">
+                        <span class="material-icons">share</span>
+                        <span>Share</span>
+                    </button>
+                    <button class="action-button">
+                        <span class="material-icons">playlist_add</span>
+                        <span>Save</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+  <!-- Custom Loading Animation -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading amazing content...</p>
+    </div>
+  </div>
+
+  <!-- Notification Container -->
+  <div id="notificationContainer" class="notification-container"></div>
+
+  <script src="js.script"></script>
+</body>
+</html>
+
+
