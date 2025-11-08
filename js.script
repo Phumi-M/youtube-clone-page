@@ -45,9 +45,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // Recommendation data with dynamic content
   const recommendationData = {
     trending: [
-      { title: "🔥 Viral Dance Challenge", channel: "Dance Central", views: "2.1M", time: "2 hours ago", thumbnail: "https://i.ytimg.com/vi/9bZkp7q19f0/maxresdefault.jpg", badge: "TRENDING" },
-      { title: "⚡ Epic Gaming Moment", channel: "Gamer Pro", views: "1.8M", time: "4 hours ago", thumbnail: "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", badge: "HOT" },
-      { title: "🎵 Music Video Premiere", channel: "Music Hub", views: "3.2M", time: "6 hours ago", thumbnail: "https://i.ytimg.com/vi/kJQP7kiw5Fk/maxresdefault.jpg", badge: "NEW" }
+      { title: " Viral Dance Challenge", channel: "Dance Central", views: "2.1M", time: "2 hours ago", thumbnail: "https://i.ytimg.com/vi/9bZkp7q19f0/maxresdefault.jpg", badge: "TRENDING" },
+      { title: " Epic Gaming Moment", channel: "Gamer Pro", views: "1.8M", time: "4 hours ago", thumbnail: "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg", badge: "HOT" },
+      { title: " Music Video Premiere", channel: "Music Hub", views: "3.2M", time: "6 hours ago", thumbnail: "https://i.ytimg.com/vi/kJQP7kiw5Fk/maxresdefault.jpg", badge: "NEW" }
     ],
     personalized: [
       { title: "Based on your watch history", channel: "AI Recommendations", views: "856K", time: "1 day ago", thumbnail: "https://i.ytimg.com/vi/YQHsXMglC9A/maxresdefault.jpg", badge: "FOR YOU" },
@@ -821,11 +821,11 @@ document.addEventListener('DOMContentLoaded', function() {
       if (body.classList.contains('dark-theme')) {
         localStorage.setItem('theme', 'dark');
         themeToggle.innerHTML = '<i class="material-icons">light_mode</i>';
-        showNotification('Dark mode enabled 🌙', 'success');
+        showNotification('Dark mode enabled ', 'success');
       } else {
         localStorage.setItem('theme', 'light');
         themeToggle.innerHTML = '<i class="material-icons">dark_mode</i>';
-        showNotification('Light mode enabled ☀️', 'success');
+        showNotification('Light mode enabled ', 'success');
       }
     });
     

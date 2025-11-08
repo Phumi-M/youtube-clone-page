@@ -1,7 +1,5 @@
 /* Responsive Design for YouTube Clone */
 
-/* Mobile First Approach - Base styles for mobile devices */
-
 /* Small Mobile Devices (320px - 480px) */
 @media (max-width: 480px) {
   /* Navigation Bar */
@@ -114,7 +112,7 @@
   
   .main-content {
     order: 1;
-    margin-top: 0; /* Remove problematic margin */
+    margin-top: 0; 
     width: 100%;
   }
   
@@ -363,7 +361,6 @@
 
 /* Medium Mobile Devices (481px - 768px) */
 @media (min-width: 481px) and (max-width: 768px) {
-  /* Navigation Bar */
   .navbar {
     padding: 0 12px;
     height: 56px;
@@ -386,7 +383,7 @@
   }
   
   .sidebar {
-    width: 280px; /* Fixed width like real YouTube */
+    width: 280px; 
     height: 100vh;
     border-right: none;
     border-bottom: none;
@@ -406,7 +403,7 @@
   }
   
   .sidebar.active {
-    left: 0; /* Slide in when active */
+    left: 0; 
   }
   
   .sidebar-overlay {
@@ -442,7 +439,7 @@
   .explore-section,
   .youtube-more-section,
   .settings-section {
-    display: block; /* Show all sections on mobile like real YouTube */
+    display: block; 
     padding: 8px 0;
     border-bottom: 1px solid #e5e5e5;
   }
@@ -456,7 +453,7 @@
   
   .main-content {
     order: 1;
-    margin-top: 0; /* Remove problematic margin */
+    margin-top: 0;
     width: 100%;
   }
   
@@ -557,7 +554,7 @@
 
 /* Tablets (769px - 1024px) */
 @media (min-width: 769px) and (max-width: 1024px) {
-  /* Navigation Bar */
+
   .navbar {
     padding: 0 16px;
   }
@@ -609,7 +606,7 @@
   .main-content {
     order: 2;
     margin-top: 0;
-    margin-left: 0; /* Remove problematic margin */
+    margin-left: 0; 
     flex: 1;
     width: calc(100% - 240px);
   }
@@ -640,7 +637,7 @@
 
 /* Desktop (1025px and up) */
 @media (min-width: 1025px) {
-  /* Navigation Bar */
+
   .navbar {
     padding: 0 24px;
   }
@@ -765,7 +762,7 @@
   }
   
   .main-content {
-    margin-top: 0; /* Remove problematic margin */
+    margin-top: 0; 
   }
   
   .notification-container {
@@ -841,5 +838,47 @@
   
   .dark-theme .notification-container {
     top: 80px;
+  }
+}
+/* Appended responsive account rules moved from account.css */
+@media (max-width: 768px) {
+  .account-container {
+    padding: 16px;
+  }
+  
+  .account-content {
+    padding: 24px;
+  }
+  
+  .account-header h1 {
+    font-size: 24px;
+  }
+  
+  .social-buttons {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .account-content {
+    padding: 20px;
+  }
+  
+  .account-header h1 {
+    font-size: 22px;
+  }
+  
+  .account-header p {
+    font-size: 14px;
+  }
+  
+  .form-group input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  
+  .submit-btn {
+    padding: 10px 14px;
+    font-size: 14px;
   }
 }

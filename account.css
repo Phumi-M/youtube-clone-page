@@ -247,45 +247,4 @@
   background: #3f3f3f;
 }
 
-/* Responsive Account Page */
-@media (max-width: 768px) {
-  .account-container {
-    padding: 16px;
-  }
-  
-  .account-content {
-    padding: 24px;
-  }
-  
-  .account-header h1 {
-    font-size: 24px;
-  }
-  
-  .social-buttons {
-    flex-direction: column;
-  }
-}
 
-@media (max-width: 480px) {
-  .account-content {
-    padding: 20px;
-  }
-  
-  .account-header h1 {
-    font-size: 22px;
-  }
-  
-  .account-header p {
-    font-size: 14px;
-  }
-  
-  .form-group input {
-    padding: 10px 14px;
-    font-size: 14px;
-  }
-  
-  .submit-btn {
-    padding: 10px 14px;
-    font-size: 14px;
-  }
-}
